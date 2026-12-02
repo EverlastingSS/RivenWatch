@@ -1,0 +1,551 @@
+:root {
+    --bg: #100a18;
+    --panel: #1b1226;
+    --panel-light: #2b1d3b;
+    --purple: #bc8cff;
+    --purple-light: #e4caff;
+    --text: #fff6ff;
+    --muted: #c4b6d2;
+    --border: #584568;
+    --frame-edge: linear-gradient(145deg, #e5ccff, #8057ad 26%, #40304f 49%, #b58ae6 77%, #694982);
+    --cut-panel: polygon(0 20px, 20px 0, calc(100% - 29px) 0, 100% 29px,
+        100% calc(100% - 20px), calc(100% - 20px) 100%, 29px 100%, 0 calc(100% - 29px));
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 80% 5%, #28163b 0%, transparent 48%),
+        radial-gradient(ellipse at 12% 86%, #1c1129, transparent 43%),
+        var(--bg);
+}
+
+:where(a, button, input, select):focus-visible {
+    outline: 2px solid #ebd5ff;
+    outline-offset: 3px;
+}
+
+/* The open triangular ornament has separate wings, center, and lower point. */
+.riven-emblem {
+    --mark-size: 36px;
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: var(--mark-size);
+    height: var(--mark-size);
+    background: none;
+    filter: drop-shadow(0 1px 1px #3e205cf2) drop-shadow(0 0 7px #c589f883);
+}
+
+.riven-emblem::before,
+.riven-emblem::after,
+.riven-emblem .emblem-core,
+.riven-emblem .emblem-tip {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(168deg, #fff3fc 8%, #e3c4f8 19%,
+        #ab78d5 23%, #cfa1eb 36%, #7d45ac 51%, #c895e9 57%,
+        #673a95 66%, #c79be9 75%, #f1d5ff 82%, #9462bf 94%);
+}
+
+.riven-emblem::before,
+.riven-emblem::after {
+    clip-path: polygon(1% 11%, 19% 17%, 30% 12%, 43% 12%, 37% 23%,
+        31% 23%, 25% 33%, 32% 48%, 24% 57%, 10% 57%, 18% 47%,
+        14% 34%);
+    content: "";
+}
+
+.riven-emblem::after {
+    transform: scaleX(-1);
+}
+
+.riven-emblem .emblem-core {
+    clip-path: polygon(50% 18%, 68% 47%, 58% 47%, 50% 33%,
+        42% 47%, 32% 47%);
+    background: linear-gradient(150deg, #ffe3ff 22%, #ae73d8 44%,
+        #f5d9ff 58%, #9d65c4 80%);
+}
+
+.riven-emblem .emblem-tip {
+    clip-path: polygon(evenodd, 23% 61%, 34% 58%, 42% 66%, 58% 66%,
+        66% 58%, 77% 61%, 71% 66%, 50% 98%, 29% 66%, 23% 61%,
+        39% 74%, 50% 88%, 61% 74%, 39% 74%);
+}
+
+.brand {
+    color: #f7eaff;
+    letter-spacing: .01em;
+}
+
+.primary-button,
+.secondary-button,
+.logout-button,
+.small-button,
+.auth-tab,
+.auth-card input,
+.settings-toolbar input,
+.price-input,
+.weapon-dialog input,
+.weapon-dialog select {
+    border-radius: 2px;
+}
+
+.primary-button,
+#save-all-button:not(:disabled) {
+    background: linear-gradient(115deg, #51327b, #703c9d 60%, #442d66);
+    border-color: #b78de0;
+    color: #fff;
+}
+
+.secondary-button,
+.small-button {
+    background: linear-gradient(135deg, #352548, #20162d);
+    border-color: #674e7c;
+}
+
+.secondary-button:hover,
+.small-button:hover {
+    border-color: #bb91ea;
+}
+
+.remove-weapon-button {
+    color: #ffd2dc;
+    background: #362035;
+    border-color: #70465e;
+}
+
+.auth-card input,
+.settings-toolbar input,
+.price-input,
+.weapon-dialog input,
+.weapon-dialog select {
+    background: #150e1e;
+    border-color: #5d496c;
+}
+
+.auth-card input::placeholder,
+.settings-toolbar input::placeholder {
+    color: #a899b6;
+}
+
+/* Sign-in */
+.riven-landing .app {
+    width: min(1260px, calc(100% - 96px));
+}
+
+.riven-landing .topbar {
+    min-height: 89px;
+    border-color: #554364;
+}
+
+.riven-landing .topbar-caption {
+    font-size: 12px;
+    letter-spacing: .09em;
+}
+
+.riven-landing .main {
+    grid-template-columns: minmax(0, 1.55fr) minmax(315px, 0.9fr);
+    gap: clamp(24px, 3vw, 44px);
+    padding: 46px 0 52px;
+}
+
+.welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 545px;
+    margin: 0;
+    padding: clamp(30px, 5vw, 72px);
+    isolation: isolate;
+}
+
+.welcome::before,
+.welcome::after,
+.auth-card::before,
+.auth-card::after {
+    position: absolute;
+    width: auto;
+    height: auto;
+    border: 0;
+    clip-path: var(--cut-panel);
+    pointer-events: none;
+    content: "";
+}
+
+.welcome::before,
+.auth-card::before {
+    inset: 0;
+    z-index: -2;
+    background: var(--frame-edge);
+}
+
+.welcome::after {
+    inset: 1px;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, #100a18d9, #130a207a 42%, #140b2612 69%, transparent),
+        linear-gradient(0deg, #110b1b6b, transparent 45%),
+        url("../images/raven-eye.webp") 63% 50% / cover no-repeat,
+        #171025;
+}
+
+.welcome-content {
+    width: min(29rem, 100%);
+}
+
+.welcome h1 {
+    margin: 0 0 22px;
+    color: #fff4ff;
+    font-size: clamp(46px, 5.25vw, 80px);
+    letter-spacing: -.052em;
+    line-height: .98;
+}
+
+.welcome h1 span {
+    color: #e1b7ff;
+    text-shadow: 0 0 28px #9e5cf05e;
+}
+
+.welcome-content p {
+    max-width: 18.5rem;
+    margin: 0;
+    color: #f0dff9;
+    font-size: clamp(15px, 1.3vw, 18px);
+    line-height: 1.55;
+    text-shadow: 0 1px 8px #100a18;
+}
+
+.auth-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 38px clamp(25px, 3vw, 46px) 36px;
+    isolation: isolate;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.auth-card::after {
+    inset: 1px;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 50% -18%, #9561cd73, transparent 48%),
+        repeating-linear-gradient(45deg, transparent 0 14px, #e2b0ff0c 14px 15px),
+        linear-gradient(150deg, #231732, #16101f 60%, #251530);
+}
+
+.card-emblem {
+    --mark-size: 60px;
+    display: block;
+    margin: 0 auto 14px;
+}
+
+.card-heading h2 {
+    color: #fff2ff;
+    font-size: clamp(24px, 2.2vw, 32px);
+}
+
+.auth-tabs {
+    margin: 24px 0 20px;
+    border-color: #644b77;
+    background: #150d20;
+}
+
+.auth-tab.active {
+    background: linear-gradient(112deg, #644584, #402a59);
+    box-shadow: inset 0 0 0 1px #c792ed77;
+}
+
+.riven-landing .footer,
+.dashboard-footer {
+    color: #b5a3c5;
+}
+
+
+.auth-card form > .primary-button {
+    justify-content: center;
+}
+
+/* Workspace */
+.riven-workspace .sidebar {
+    background:
+        linear-gradient(180deg, #1b1225 32%, #191121 56%, #1b1125b0 76%, #1a102670),
+        url("../images/raven-ink.webp") right bottom / auto clamp(340px, 52vh, 520px) no-repeat,
+        #171020;
+}
+
+.riven-workspace .sidebar .brand {
+    margin-bottom: 34px;
+}
+
+.riven-workspace .nav-link {
+    border-radius: 2px;
+}
+
+.riven-workspace .nav-link.active {
+    border-color: #8662a3;
+    background: linear-gradient(100deg, #48305f, #281937);
+    box-shadow: inset 3px 0 0 #d6b0ff;
+}
+
+.dashboard-header {
+    position: relative;
+    isolation: isolate;
+    min-height: 176px;
+    margin-bottom: 24px;
+    padding: clamp(24px, 4vw, 39px);
+}
+
+.dashboard-header::before,
+.dashboard-header::after {
+    position: absolute;
+    z-index: -2;
+    content: "";
+    inset: 0;
+    clip-path: var(--cut-panel);
+    background: var(--frame-edge);
+}
+
+.dashboard-header::after {
+    z-index: -1;
+    inset: 1px;
+    background:
+        linear-gradient(90deg, #1a1029 12%, #1c122b 35%, #231431b3 56%, #2615364d),
+        url("../images/raven-ink.webp") right 57% / min(85%, 1200px) auto no-repeat,
+        #221431;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 9px;
+    font-size: clamp(33px, 4.1vw, 58px);
+    letter-spacing: -.04em;
+}
+
+.dashboard-header p {
+    color: #e1d0ee;
+    font-size: 15px;
+}
+
+.user-badge {
+    min-width: 0;
+    max-width: 100%;
+    background: #1e112cde;
+    border-color: #9b74bb;
+    border-radius: 2px;
+}
+
+#user-login {
+    overflow-wrap: anywhere;
+}
+
+.user-avatar.riven-emblem {
+    --mark-size: 23px;
+    color: var(--purple-light);
+}
+
+.stats-grid {
+    gap: 16px;
+}
+
+.stat-card {
+    position: relative;
+    isolation: isolate;
+    gap: 7px;
+    padding: 17px 21px;
+    border: 0;
+    background: none;
+}
+
+.stat-card::before,
+.stat-card::after {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    clip-path: polygon(0 0, calc(100% - 19px) 0, 100% 19px,
+        100% 100%, 19px 100%, 0 calc(100% - 19px));
+    background: var(--frame-edge);
+    content: "";
+}
+
+.stat-card::after {
+    z-index: -1;
+    inset: 1px;
+    background:
+        linear-gradient(133deg, #312040 0 65%, #422b56 65% 78%, #23162f 78%);
+}
+
+.stat-card > span {
+    color: #e2d2ee;
+    font-size: 13px;
+}
+
+.stat-card strong {
+    color: #efdcff;
+    font-variant-numeric: tabular-nums;
+}
+
+.content-panel {
+    position: relative;
+    border-color: #674e7b;
+    border-radius: 2px;
+    background: linear-gradient(160deg, #261a33, #191122 55%);
+    box-shadow: inset 0 1px 0 #bb8ee370;
+}
+
+.panel-header {
+    padding-block: 20px;
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: clamp(21px, 2.25vw, 27px);
+}
+
+.settings-toolbar {
+    padding-block: 16px;
+}
+
+#lots-table th,
+#lots-table td {
+    padding: 12px clamp(5px, 1.35vw, 18px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#lots-table th,
+#weapons-table th {
+    color: #ddc7ec;
+    background: #38274865;
+    font-weight: 600;
+}
+
+#lots-table td {
+    color: #efdefa;
+}
+
+.settings-save-bar {
+    padding-top: 10px;
+}
+
+#save-all-button {
+    width: auto;
+    max-width: 100%;
+    margin-top: 0;
+    justify-content: center;
+}
+
+.weapon-dialog {
+    border-color: #aa83cd;
+    border-radius: 2px;
+    background:
+        radial-gradient(ellipse at 100% 0, #3f2753, transparent 60%),
+        #1d1329;
+}
+
+@media (max-width: 960px) {
+    .riven-landing .app {
+        width: calc(100% - 58px);
+    }
+
+    .welcome {
+        min-height: 505px;
+        padding-inline: 32px;
+    }
+}
+
+@media (max-width: 760px) {
+    .riven-landing .app {
+        width: calc(100% - 32px);
+    }
+
+    .riven-landing .topbar {
+        min-height: 66px;
+    }
+
+    .riven-landing .main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 25px 0 32px;
+    }
+
+    .welcome {
+        min-height: clamp(285px, 59vw, 410px);
+        padding: 30px 28px;
+        text-align: left;
+    }
+
+    .welcome::after {
+        background-position: center, center, 65% 57%;
+    }
+
+    .welcome h1 {
+        margin: 0 0 13px;
+    }
+
+    .welcome-content p {
+        max-width: 16rem;
+    }
+
+    .auth-card {
+        width: min(100%, 460px);
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .riven-workspace .sidebar .brand {
+        margin-bottom: 16px;
+    }
+
+    .riven-workspace .sidebar {
+        background: linear-gradient(110deg, #1b1126, #2c193b);
+    }
+
+    .dashboard-header {
+        min-height: 0;
+        margin-bottom: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card > span {
+        font-size: 12px;
+    }
+
+    .panel-header,
+    .settings-toolbar {
+        padding-inline: 13px;
+    }
+
+    .panel-header {
+        gap: 10px;
+    }
+
+    #save-all-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .riven-landing .topbar-caption {
+        max-width: 105px;
+        font-size: 10px;
+    }
+
+    .welcome-content p {
+        max-width: 12.5rem;
+    }
+
+    .dashboard-header {
+        padding-inline: 20px;
+    }
+}

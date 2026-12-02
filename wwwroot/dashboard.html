@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100a18">
+    <title>Мониторинг — RivenWatch</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/riven.css">
+    <script src="/js/dashboard.js" defer></script>
+</head>
+<body class="riven-workspace">
+    <div class="dashboard-app">
+        <aside class="sidebar">
+            <a class="brand" href="/dashboard.html">
+                <span class="riven-emblem brand-mark" aria-hidden="true"><span class="emblem-core"></span><span class="emblem-tip"></span></span>
+                <span>RivenWatch</span>
+            </a>
+
+            <nav class="navigation">
+                <a class="nav-link active" href="/dashboard.html">
+                    <span aria-hidden="true">◈</span> Мониторинг
+                </a>
+                <a class="nav-link" href="/settings.html">
+                    <span aria-hidden="true">◇</span> Моё оружие
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    Сервис мониторинга
+                </div>
+                <button id="logout-button" class="logout-button">
+                    ↪ Выйти из аккаунта
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Мониторинг</h1>
+                    <p>Интересные предложения по твоим настройкам.</p>
+                </div>
+
+                <div class="user-badge">
+                    <span class="user-avatar riven-emblem" aria-hidden="true"><span class="emblem-core"></span><span class="emblem-tip"></span></span>
+                    <span id="user-login">Пользователь</span>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <span>Отслеживается оружия</span>
+                    <strong id="tracked-count">—</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Интересных предложений</span>
+                    <strong id="lots-count">—</strong>
+                </article>
+            </section>
+
+            <section class="content-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Последние предложения</h2>
+                    </div>
+
+                    <div class="panel-controls">
+                        <label class="sound-toggle" for="sound-notifications">
+                            <input
+                                type="checkbox"
+                                id="sound-notifications"
+                            >
+                            <span class="sound-toggle-track"></span>
+                            <span class="sound-toggle-label">
+                                <span class="sound-toggle-title">Звуковые уведомления</span>
+                                <span class="sound-toggle-status" id="sound-status">
+                                    Выключены
+                                </span>
+                            </span>
+                        </label>
+
+                        <button id="refresh-button" class="secondary-button">
+                            ↻ Обновить
+                        </button>
+                    </div>
+                </div>
+
+
+                <div id="lots-message" class="empty-state">
+                    Загружаем предложения...
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="lots-table" hidden>
+                        <thead>
+                            <tr>
+                                <th>Оружие</th>
+                                <th>Продавец</th>
+                                <th>Цена</th>
+                                <th>Статус</th>
+                                <th>Проверено</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lots-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                RivenWatch · Неофициальный помощник Warframe Market
+            </footer>
+        </main>
+    </div>
+</body>
+</html>

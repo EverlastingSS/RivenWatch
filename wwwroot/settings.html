@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100a18">
+    <title>Моё оружие — RivenWatch</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/riven.css">
+    <script src="/js/settings.js" defer></script>
+</head>
+<body class="riven-workspace">
+    <div class="dashboard-app">
+        <aside class="sidebar">
+            <a class="brand" href="/dashboard.html">
+                <span class="riven-emblem brand-mark" aria-hidden="true"><span class="emblem-core"></span><span class="emblem-tip"></span></span>
+                <span>RivenWatch</span>
+            </a>
+
+            <nav class="navigation">
+                <a class="nav-link" href="/dashboard.html">
+                    <span aria-hidden="true">◈</span> Мониторинг
+                </a>
+                <a class="nav-link active" href="/settings.html">
+                    <span aria-hidden="true">◇</span> Моё оружие
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    Сервис мониторинга
+                </div>
+                <button id="logout-button" class="logout-button">
+                    ↪ Выйти из аккаунта
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div>
+                    <h1>Моё оружие</h1>
+                    <p>Выбери оружие и настрой максимальную цену Riven-модов.</p>
+                </div>
+
+                <div class="user-badge">
+                    <span class="user-avatar riven-emblem" aria-hidden="true"><span class="emblem-core"></span><span class="emblem-tip"></span></span>
+                    <span id="user-login">Пользователь</span>
+                </div>
+            </header>
+
+            <section class="content-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Список отслеживания</h2>
+                    </div>
+
+                    <button
+                        id="add-weapon-button"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        + Добавить оружие
+                    </button>
+                </div>
+
+                <div class="settings-toolbar">
+                    <input
+                        id="weapon-search"
+                        type="search"
+                        placeholder="Поиск оружия..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div id="settings-message" class="empty-state">
+                    Загружаем список оружия...
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="weapons-table" hidden>
+                        <thead>
+                            <tr>
+                                <th>Оружие</th>
+                                <th>
+                                    <span class="price-heading-full">Максимальная цена</span>
+                                    <span class="price-heading-short">Макс. цена</span>
+                                </th>
+                                <th>Мониторинг</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weapons-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="settings-save-bar">
+                    <span id="save-status"></span>
+                    <button
+                        id="save-all-button"
+                        class="primary-button"
+                        type="button"
+                        disabled
+                    >
+                        Сохранить изменения
+                    </button>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                RivenWatch · Настройки персонального мониторинга
+            </footer>
+        </main>
+    </div>
+
+    <dialog id="add-weapon-dialog" class="weapon-dialog">
+        <form id="add-weapon-form">
+            <div class="dialog-heading">
+                <h2>Добавить оружие</h2>
+                <button
+                    id="close-dialog"
+                    class="text-button"
+                    type="button"
+                >
+                    Закрыть
+                </button>
+            </div>
+
+            <label for="weapon-select">Оружие</label>
+            <select id="weapon-select" required>
+                <option value="">Загружаем список оружия...</option>
+            </select>
+
+            <label for="new-max-price">Максимальная цена (платины)</label>
+            <input
+                id="new-max-price"
+                type="number"
+                min="1"
+                max="1000000"
+                value="500"
+                required
+            >
+
+            <p id="add-weapon-message" class="auth-message" role="status"></p>
+
+            <button class="primary-button" type="submit">
+                Добавить в отслеживание
+            </button>
+        </form>
+    </dialog>
+</body>
+</html>

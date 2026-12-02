@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100a18">
+    <title>RivenWatch</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/riven.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body class="riven-landing">
+    <div class="app">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="riven-emblem brand-mark" aria-hidden="true"><span class="emblem-core"></span><span class="emblem-tip"></span></span>
+                <span>RivenWatch</span>
+            </a>
+
+            <span class="topbar-caption">Мониторинг Warframe Market</span>
+        </header>
+
+        <main class="main">
+            <section class="welcome" aria-labelledby="welcome-title">
+                <div class="welcome-content">
+                    <h1 id="welcome-title">Найди свою<br><span>выгоду</span></h1>
+                    <p>Отслеживай предложения Warframe Market по нужному оружию и цене.</p>
+                </div>
+            </section>
+
+            <section class="auth-card">
+                <span class="riven-emblem card-emblem" aria-hidden="true"><span class="emblem-core"></span><span class="emblem-tip"></span></span>
+
+                <div class="card-heading">
+                    <h2>Аккаунт RivenWatch</h2>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-mode="login">
+                        Вход
+                    </button>
+                    <button class="auth-tab" data-mode="register">
+                        Регистрация
+                    </button>
+                </div>
+
+                <form id="auth-form">
+                    <label for="login">Логин</label>
+                    <input
+                        id="login"
+                        name="login"
+                        type="text"
+                        placeholder="Твой логин"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Пароль</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="Не менее 8 символов"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <div id="confirm-password-group" hidden>
+                        <label for="confirm-password">Повтори пароль</label>
+                        <input
+                            id="confirm-password"
+                            name="confirmPassword"
+                            type="password"
+                            placeholder="Повтори пароль"
+                            autocomplete="new-password"
+                        >
+                    </div>
+
+                    <p id="auth-message" class="auth-message" role="status"></p>
+
+                    <button class="primary-button" type="submit">
+                        <span id="submit-label">Войти</span>
+                    </button>
+                </form>
+
+                <p class="card-footer">
+                    <span id="footer-label">Ещё нет аккаунта?</span>
+                    <button id="switch-mode" class="text-button" type="button">
+                        Зарегистрироваться
+                    </button>
+                </p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>RivenWatch</span>
+            <span>Неофициальный помощник Warframe Market</span>
+        </footer>
+    </div>
+</body>
+</html>
